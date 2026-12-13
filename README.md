@@ -112,9 +112,35 @@ without downloading. Outputs: `outputs/metrics.json`, `outputs/train_log.txt`,
 ## Limitations
 
 - 6,000 asteroids from the first 300 browse pages, not the full catalogue (see sampling bias).
-- One random split; no cross-validation or confidence intervals.
-- Model A's threshold is the default 0.5. A planetary-defence use would lower it to trade
-  precision for recall.
+- One random hold-out split for the headline numbers. The threshold study below adds cross-validation.
+- The label is NASA's `potentially hazardous'' flag (an orbit and size rule), not an impact probability. Model A's scores rank asteroids for that label only.
+
+## Model A threshold study
+
+The 0.5 threshold results above are unchanged. A second threshold is chosen from **out-of-fold probabilities on the 4,800 training rows only**: 5 stratified folds × 2 repeats with fixed seeds, with the imputer and the forest refitted inside every fold. It maximises F1, and the test labels are not used to choose it. The chosen threshold is 0.332. On the 1,200 test rows that gives:
+
+| Threshold | TP | FN | FP | Precision | Recall | F1 |
+|---|---|---|---|---|---|---|
+| 0.5 (default) | 100 | 123 | 85 | 0.541 | 0.448 | 0.49 |
+| 0.332 (out-of-fold) | 171 | 52 | 186 | 0.479 | 0.767 | 0.590 |
+
+Average precision is 0.521 on the test rows and 0.502 out-of-fold, against a base rate of 0.186.
+
+Nested 5-fold cross-validation scores the whole procedure (fit, then choose the threshold on inner folds). Across the outer folds, AP is 0.513 ± 0.016, and the chosen thresholds give recall 0.727 ± 0.030 and precision 0.451 ± 0.016.
+
+Saved to `outputs/model_a_threshold.json` and `outputs/model_a_pr_curve.png`. `train.py` also checks for duplicate ids, unrecognised or missing labels (dropped and counted, never read as True), a single class, and asteroids that appear in both train and test.
+Ids are compared as text with spaces and a trailing `.0` removed, so `2000433`, `"2000433"` and `2000433.0` are the same asteroid. A missing or blank id stops the run. Accepted label spellings are true/false, yes/no, 1/0 and 1.0/0.0, in any letter case. A missing label is dropped and counted; any other value stops the run. The run also stops early if the smaller class is too small for the requested number of cross-validation folds.
+
+### Seed sensitivity
+
+`python train.py --out outputs --seed-study 7,17,42,77,99` also writes `model_a_seed_sensitivity.json`. For each seed, the whole procedure is repeated, with the threshold always chosen from that run's training rows, never from test rows. The seed-42 benchmark above is not changed.
+
+| Seeds 7, 17, 42, 77, 99 | Chosen threshold | Recall at chosen | Precision at chosen | F1 at chosen | AP |
+|---|---|---|---|---|---|
+| New split and forest seed each time | 0.346 ± 0.017 (0.332–0.368) | 0.692 ± 0.063 (0.610–0.767) | 0.470 ± 0.009 | 0.559 ± 0.021 | 0.512 ± 0.007 |
+| Benchmark split, forest seed only | 0.331 ± 0.011 | 0.753 ± 0.015 | 0.474 ± 0.017 | 0.582 ± 0.010 | 0.525 ± 0.004 |
+
+The seed-42 split gives the highest recall of the five splits. Across splits, recall at the chosen threshold varied between 0.61 and 0.77, and missed hazardous asteroids between 52 and 87 of about 223. Treat the headline 0.767 as the favourable end of that range.
 
 ## Credits
 
