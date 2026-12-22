@@ -113,7 +113,7 @@ without downloading. Outputs: `outputs/metrics.json`, `outputs/train_log.txt`,
 
 - 6,000 asteroids from the first 300 browse pages, not the full catalogue (see sampling bias).
 - One random hold-out split for the headline numbers. The threshold study below adds cross-validation.
-- The label is NASA's `potentially hazardous'' flag (an orbit and size rule), not an impact probability. Model A's scores rank asteroids for that label only.
+- The label is NASA's `potentially hazardous` flag (an orbit and size rule), not an impact probability. Model A's scores rank asteroids for that label only.
 
 ## Model A threshold study
 
