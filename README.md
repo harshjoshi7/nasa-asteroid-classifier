@@ -146,3 +146,8 @@ The seed-42 split gives the highest recall of the five splits. Across splits, re
 
 NASA Open APIs - Asteroids NeoWs (data from the JPL Small-Body Database).
 PHA definition: NASA JPL Center for Near Earth Object Studies (CNEOS).
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). It covers the code. The asteroid data in `asteroids.csv` come from NASA and JPL and keep
+their own terms.
