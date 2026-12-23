@@ -49,5 +49,9 @@
     }
   },
   "nasa_rule_agreement": 0.997,
-  "seed": 42
+  "seed": 42,
+  "data_checks": {
+    "rows_read": 6000,
+    "rows_missing_label": 0
+  }
 }

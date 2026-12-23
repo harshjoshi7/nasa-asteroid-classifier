@@ -1,0 +1,223 @@
+{
+  "method": "max F1 on out-of-fold probabilities of the training rows (test labels unused)",
+  "folds": 5,
+  "repeats": 2,
+  "chosen": {
+    "threshold": 0.331924820934413,
+    "precision": 0.4544807965860597,
+    "recall": 0.7155655095184771,
+    "f1": 0.5558938668986516
+  },
+  "test_at_0.5": {
+    "threshold": 0.5,
+    "precision": 0.5405,
+    "recall": 0.4484,
+    "f1": 0.4902,
+    "confusion": {
+      "tn": 892,
+      "fp": 85,
+      "fn": 123,
+      "tp": 100
+    }
+  },
+  "test_at_chosen": {
+    "threshold": 0.3319,
+    "precision": 0.479,
+    "recall": 0.7668,
+    "f1": 0.5897,
+    "confusion": {
+      "tn": 791,
+      "fp": 186,
+      "fn": 52,
+      "tp": 171
+    }
+  },
+  "test_average_precision": 0.5208,
+  "oof_average_precision": 0.5017,
+  "base_rate": 0.186,
+  "nested_cv": {
+    "outer_folds": 5,
+    "inner_repeats": 2,
+    "folds": [
+      {
+        "fold": 0,
+        "average_precision": 0.5289907873027907,
+        "at_0.5": {
+          "threshold": 0.5,
+          "precision": 0.5365,
+          "recall": 0.4619,
+          "f1": 0.4964,
+          "confusion": {
+            "tn": 888,
+            "fp": 89,
+            "fn": 120,
+            "tp": 103
+          }
+        },
+        "at_chosen": {
+          "threshold": 0.3196,
+          "precision": 0.4439,
+          "recall": 0.7623,
+          "f1": 0.5611,
+          "confusion": {
+            "tn": 764,
+            "fp": 213,
+            "fn": 53,
+            "tp": 170
+          }
+        }
+      },
+      {
+        "fold": 1,
+        "average_precision": 0.5272873179458201,
+        "at_0.5": {
+          "threshold": 0.5,
+          "precision": 0.5987,
+          "recall": 0.4081,
+          "f1": 0.4853,
+          "confusion": {
+            "tn": 916,
+            "fp": 61,
+            "fn": 132,
+            "tp": 91
+          }
+        },
+        "at_chosen": {
+          "threshold": 0.3201,
+          "precision": 0.4593,
+          "recall": 0.7085,
+          "f1": 0.5573,
+          "confusion": {
+            "tn": 791,
+            "fp": 186,
+            "fn": 65,
+            "tp": 158
+          }
+        }
+      },
+      {
+        "fold": 2,
+        "average_precision": 0.5083682440325457,
+        "at_0.5": {
+          "threshold": 0.5,
+          "precision": 0.5521,
+          "recall": 0.4036,
+          "f1": 0.4663,
+          "confusion": {
+            "tn": 904,
+            "fp": 73,
+            "fn": 133,
+            "tp": 90
+          }
+        },
+        "at_chosen": {
+          "threshold": 0.3026,
+          "precision": 0.4477,
+          "recall": 0.7489,
+          "f1": 0.5604,
+          "confusion": {
+            "tn": 771,
+            "fp": 206,
+            "fn": 56,
+            "tp": 167
+          }
+        }
+      },
+      {
+        "fold": 3,
+        "average_precision": 0.5078979754548948,
+        "at_0.5": {
+          "threshold": 0.5,
+          "precision": 0.5465,
+          "recall": 0.4215,
+          "f1": 0.4759,
+          "confusion": {
+            "tn": 899,
+            "fp": 78,
+            "fn": 129,
+            "tp": 94
+          }
+        },
+        "at_chosen": {
+          "threshold": 0.3487,
+          "precision": 0.4737,
+          "recall": 0.7265,
+          "f1": 0.5735,
+          "confusion": {
+            "tn": 797,
+            "fp": 180,
+            "fn": 61,
+            "tp": 162
+          }
+        }
+      },
+      {
+        "fold": 4,
+        "average_precision": 0.49066542803482055,
+        "at_0.5": {
+          "threshold": 0.5,
+          "precision": 0.52,
+          "recall": 0.4062,
+          "f1": 0.4561,
+          "confusion": {
+            "tn": 892,
+            "fp": 84,
+            "fn": 133,
+            "tp": 91
+          }
+        },
+        "at_chosen": {
+          "threshold": 0.3204,
+          "precision": 0.4302,
+          "recall": 0.6875,
+          "f1": 0.5292,
+          "confusion": {
+            "tn": 772,
+            "fp": 204,
+            "fn": 70,
+            "tp": 154
+          }
+        }
+      }
+    ],
+    "summary": {
+      "at_0.5_threshold": {
+        "mean": 0.5,
+        "sd": 0.0
+      },
+      "at_0.5_precision": {
+        "mean": 0.5508,
+        "sd": 0.0294
+      },
+      "at_0.5_recall": {
+        "mean": 0.4203,
+        "sd": 0.0243
+      },
+      "at_0.5_f1": {
+        "mean": 0.476,
+        "sd": 0.0158
+      },
+      "at_chosen_threshold": {
+        "mean": 0.3223,
+        "sd": 0.0166
+      },
+      "at_chosen_precision": {
+        "mean": 0.451,
+        "sd": 0.0164
+      },
+      "at_chosen_recall": {
+        "mean": 0.7267,
+        "sd": 0.0301
+      },
+      "at_chosen_f1": {
+        "mean": 0.5563,
+        "sd": 0.0164
+      },
+      "average_precision": {
+        "mean": 0.5126,
+        "sd": 0.0159
+      }
+    }
+  },
+  "note": "Model A ranks asteroids for NASA's PHA label; it is not an impact probability."
+}
