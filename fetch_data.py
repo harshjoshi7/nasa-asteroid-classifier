@@ -119,14 +119,14 @@ def main():
             if page % 25 == 0:
                 print(f"page {page}: {len(rows)} asteroids so far ({calls} API calls)")
 
+    print(f"API calls this run: {calls}")
     if stopped:
         print(stopped)
+        print(f"Download incomplete: {CSV} was not changed. Run again to continue from the cached pages.")
+        sys.exit(1)
     df = pd.DataFrame(rows).drop_duplicates("id")
     df.to_csv(CSV, index=False)
-    print(f"API calls this run: {calls}")
     print(f"Saved {len(df)} asteroids to {CSV}")
-    if stopped:
-        sys.exit(1)
 
 
 if __name__ == "__main__":

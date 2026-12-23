@@ -101,7 +101,7 @@ metrics above apply to this sample only.
 
 `fetch_data.py` downloads pages 0-299 (size 20), sleeps 1 s between requests, retries
 network/server errors up to 3 times, stops on 401/403/429, and caches every page in
-`data/cache/` so reruns make no API calls. The key is read from `NASA_API_KEY` and never
+`data/cache/` so reruns make no API calls. If a download stops early, `asteroids.csv` is left unchanged. The key is read from `NASA_API_KEY` and never
 written or printed. NeoWs echoes the key inside every `links` URL of its responses, so the
 script replaces it with `REDACTED` before writing each cached page. Do not use `DEMO_KEY`: it allows only 30 requests per hour.
 
